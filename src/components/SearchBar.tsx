@@ -1,28 +1,65 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { useState } from "react";
 
-export default function SearchBar() {
+interface SearchBarProps {
+  placeholder?: string;
+  initialValue?: string;
+  className?: string;
+}
+
+export default function SearchBar({
+  placeholder = "Search movies, shows, genres...",
+  initialValue = "",
+  className = "",
+}: SearchBarProps) {
   const router = useRouter();
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(initialValue);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (q.trim()) router.push(`/search?q=${encodeURIComponent(q.trim())}`);
+    const query = q.trim();
+    if (query) {
+      router.push(`/search?q=${encodeURIComponent(query)}`);
+    }
+  }
+
+  function handleClear() {
+    setQ("");
   }
 
   return (
-    <form onSubmit={handleSubmit} className="relative w-full max-w-md">
+    <form
+      onSubmit={handleSubmit}
+      role="search"
+      className={`group relative flex w-full items-center ${className}`}
+    >
+      <div className="pointer-events-none absolute left-3.5 flex items-center text-zinc-400 group-focus-within:text-rose-400">
+        <Search size={17} />
+      </div>
+
       <input
+        type="search"
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Search movies, shows, web series..."
-        className="w-full rounded-full bg-zinc-800 py-2 pl-4 pr-10 text-sm text-zinc-100 outline-none ring-1 ring-zinc-700 focus:ring-red-500"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") handleClear();
+        }}
+        placeholder={placeholder}
+        className="w-full rounded-full border border-white/10 bg-zinc-900/80 py-2.5 pl-10 pr-10 text-sm text-zinc-100 placeholder-zinc-500 shadow-inner backdrop-blur-md transition-all duration-200 outline-none hover:border-white/20 focus:border-rose-500/80 focus:bg-zinc-900 focus:ring-4 focus:ring-rose-500/15"
       />
-      <button type="submit" className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400">
-        <Search size={18} />
-      </button>
+
+      {q.trim() && (
+        <button
+          type="button"
+          onClick={handleClear}
+          className="absolute right-3.5 flex h-5 w-5 items-center justify-center rounded-full text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+          aria-label="Clear search"
+        >
+          <X size={13} />
+        </button>
+      )}
     </form>
   );
 }
