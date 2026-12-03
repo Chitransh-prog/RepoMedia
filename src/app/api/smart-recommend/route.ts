@@ -21,7 +21,7 @@ const TV_TO_MOVIE_GENRES: Record<string, string> = {
 };
 
 export async function POST(req: NextRequest) {
-  const { query, mode } = await req.json();
+  const { query, mode, explicitMode } = await req.json();
 
   if (!query || !query.trim()) {
     return NextResponse.json({ results: [], interpreted: null });
@@ -38,9 +38,13 @@ export async function POST(req: NextRequest) {
     interpreted = { genres: [], type: "both", mood: query };
   }
 
-  // Respect explicit user filter mode ("movie" | "tv"); otherwise use AI guess
+  // Respect explicit user filter mode ("both" | "movie" | "tv"); otherwise use AI guess
   const effectiveType: "movie" | "tv" | "both" =
-    mode === "movie" || mode === "tv" ? mode : interpreted.type;
+    explicitMode && (mode === "both" || mode === "movie" || mode === "tv")
+      ? mode
+      : mode === "movie" || mode === "tv"
+        ? mode
+        : interpreted.type;
 
   const wantMovies = effectiveType !== "tv";
   const wantTv = effectiveType !== "movie";

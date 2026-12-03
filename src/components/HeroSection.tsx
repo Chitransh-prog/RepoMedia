@@ -54,7 +54,8 @@ export default function HeroSection() {
   async function handleAiSubmit(
     e?: React.FormEvent,
     customQuery?: string,
-    customMode?: FormatMode
+    customMode?: FormatMode,
+    explicitMode = false
   ) {
     if (e) e.preventDefault();
     const queryToUse = customQuery !== undefined ? customQuery : aiQuery;
@@ -67,7 +68,11 @@ export default function HeroSection() {
       const res = await fetch("/api/smart-recommend", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: queryToUse.trim(), mode: modeToUse }),
+        body: JSON.stringify({
+          query: queryToUse.trim(),
+          mode: modeToUse,
+          explicitMode,
+        }),
       });
       const data = await res.json();
       setResults(data.results ?? []);
@@ -83,7 +88,7 @@ export default function HeroSection() {
   function handleFormatChange(nextMode: FormatMode) {
     setFormatMode(nextMode);
     if (searched && aiQuery.trim()) {
-      handleAiSubmit(undefined, aiQuery, nextMode);
+      handleAiSubmit(undefined, aiQuery, nextMode, true);
     }
   }
 
@@ -240,6 +245,7 @@ export default function HeroSection() {
                         <button
                           key={opt.value}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => handleFormatChange(opt.value)}
                           className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
                             active

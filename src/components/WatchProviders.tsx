@@ -32,7 +32,10 @@ function ProviderGroup({
 
       <div className="flex flex-wrap gap-2.5">
         {providers.map((p) => {
-          const targetUrl = getPlatformLink(p.provider_name, title) ?? fallbackLink ?? undefined;
+          const targetUrl =
+            getPlatformLink(p.provider_name, title) ??
+            fallbackLink ??
+            `https://www.justwatch.com/us/search?q=${encodeURIComponent(title)}`;
           return (
             <a
               key={p.provider_id}

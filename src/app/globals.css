@@ -12,6 +12,11 @@
     overflow-x: hidden;
   }
 
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   ::selection {
     background-color: rgba(244, 63, 94, 0.35);
     color: #ffffff;

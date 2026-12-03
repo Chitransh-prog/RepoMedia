@@ -125,6 +125,7 @@ export default function ForYou() {
         <div className="flex items-center gap-2">
           {editing && selected.length > 0 && (
             <button
+              type="button"
               onClick={clearPreferences}
               className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs text-zinc-400 hover:text-zinc-200"
             >
@@ -134,6 +135,7 @@ export default function ForYou() {
           )}
 
           <button
+            type="button"
             onClick={() => setEditing((e) => !e)}
             className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-zinc-800/80 px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:border-zinc-600 hover:bg-zinc-700 active:scale-95"
           >
@@ -161,6 +163,8 @@ export default function ForYou() {
               return (
                 <button
                   key={g.name}
+                  type="button"
+                  aria-pressed={active}
                   onClick={() => toggleGenre(g.name)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all active:scale-95 ${
                     active
@@ -177,6 +181,7 @@ export default function ForYou() {
 
           <div className="pt-2">
             <button
+              type="button"
               onClick={savePreferences}
               disabled={!selected.length}
               className="inline-flex items-center gap-2 rounded-full bg-rose-600 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-rose-900/30 transition hover:bg-rose-500 disabled:cursor-not-allowed disabled:opacity-40"
